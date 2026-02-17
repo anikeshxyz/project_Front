@@ -27,7 +27,8 @@
                 <div class="chat-search">
                     <form id="get-user" action="/" method="POST">
                         <button type="submit" class="search-btn"><i class="fa fa-search"></i></button>
-                        <input type="text" class="search" id="auto-search-user" name="search" placeholder="Search or start a new chat ...">
+                        <input type="text" class="search" id="auto-search-user" name="search"
+                            placeholder="Search or start a new chat ...">
                     </form>
                 </div>
                 <div class="chat-description">
@@ -37,13 +38,18 @@
                     <div class="chat-modal">
                         <div class="profile-heading">
                             <div class="profile-head">
-                                <label for="chek"><img id="chek-now" src="../chat-images/left-arrow.png" style="filter: invert(100%) sepia(0%) saturate(7466%) hue-rotate(50deg) brightness(114%) contrast(98%);"></label>
+                                <label for="chek"><img id="chek-now" src="../chat-images/left-arrow.png"
+                                        style="filter: invert(100%) sepia(0%) saturate(7466%) hue-rotate(50deg) brightness(114%) contrast(98%);"></label>
                                 <h3>Profile</h3>
                             </div>
                         </div>
                         <div class="profile-image">
                             <div class="profile-image-con">
                                 <img src="">
+                                <div class="profile-overlay">
+                                    <i class="fa fa-camera"></i>
+                                </div>
+                                <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
                             </div>
                         </div>
                         <div class="profile-name">

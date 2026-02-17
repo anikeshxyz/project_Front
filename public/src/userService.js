@@ -22,13 +22,13 @@ export function initializeChatList() {
   const selectedChats = getSelectedChats();
   if (selectedChats.length > 0) {
     displaySearchResults(selectedChats);
-    
+
     const currentReceiver = getCurrentReceiver();
     if (currentReceiver) {
       const receiver = selectedChats.find(u => u.username === currentReceiver);
       if (receiver) {
         updateReceiverDetails(receiver);
-        
+
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
         if (!isMobile) {
           updatePreviousConversation();
@@ -41,7 +41,7 @@ export function initializeChatList() {
 export function initializeReceiver() {
   currentReceiver = localStorage.getItem('currentReceiver');
   const receiverData = localStorage.getItem("currentReceiverData");
-  
+
   if (receiverData) {
     updateReceiverDetails(JSON.parse(receiverData));
   }
@@ -49,17 +49,17 @@ export function initializeReceiver() {
 
 export function initializeBackBtn() {
   const backButton = document.querySelector('.back-to-search');
-    if (backButton) {
-        backButton.addEventListener('click', () => {
-            const searchContainer = document.querySelector('.chat-description-container');
-            const chatContainer = document.querySelector('.chat-messages-container');
-            
-            if (searchContainer && chatContainer) {
-                searchContainer.classList.remove('hidden');
-                chatContainer.classList.remove('active');
-            }
-        });
-    }
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+      const searchContainer = document.querySelector('.chat-description-container');
+      const chatContainer = document.querySelector('.chat-messages-container');
+
+      if (searchContainer && chatContainer) {
+        searchContainer.classList.remove('hidden');
+        chatContainer.classList.remove('active');
+      }
+    });
+  }
 }
 
 async function searchUser() {
@@ -83,7 +83,7 @@ async function searchUser() {
 function displaySearchResults(users) {
   clearSearchResults();
   const selectedChats = getSelectedChats();
-  
+
   const allUsers = [...selectedChats, ...users].reduce((acc, user) => {
     if (!acc.some(u => u.username === user.username)) {
       acc.push(user);
@@ -135,7 +135,7 @@ async function setCurrentReceiver(user) {
 
   localStorage.setItem("currentReceiverData", JSON.stringify(user));
   localStorage.setItem('currentReceiver', currentReceiver);
-  
+
   addSelectedChat(user);
   updateReceiverDetails(user);
 
@@ -145,11 +145,11 @@ async function setCurrentReceiver(user) {
 
 function toggleMobileViews() {
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  
+
   if (isMobile) {
     const searchContainer = document.querySelector('.chat-description-container');
     const chatContainer = document.querySelector('.chat-messages-container');
-    
+
     if (searchContainer && chatContainer) {
       searchContainer.classList.add('hidden');
       chatContainer.classList.add('active');
@@ -161,26 +161,26 @@ async function updatePreviousConversation() {
   try {
     const chatContainer = document.getElementById("chat-container");
     if (!chatContainer) return;
-    
+
     chatContainer.innerHTML = "<div class='loading'>Loading messages...</div>";
-    
+
     const sender = localStorage.getItem("username");
     const receiver = getCurrentReceiver();
-    
+
     if (!sender || !receiver) {
       chatContainer.innerHTML = "<div class='empty'>Select a user to view messages</div>";
       return;
     }
-    
+
     const conversations = await fetchPreviousConversations(sender, receiver);
     chatContainer.innerHTML = "";
-    
+
     if (conversations.length === 0) {
       return;
     }
-    
+
     conversations.sort((a, b) => new Date(a.time) - new Date(b.time));
-    
+
     conversations.forEach(message => {
       showMessage({
         sender: message.sender,
@@ -189,7 +189,7 @@ async function updatePreviousConversation() {
         time: message.time
       });
     });
-    
+
   } catch (error) {
     console.error("Error loading previous conversations:", error);
     const chatContainer = document.getElementById("chat-container");
@@ -202,7 +202,7 @@ async function updatePreviousConversation() {
 function addSelectedChat(user) {
   const chats = getSelectedChats();
   const existingIndex = chats.findIndex(chat => chat.username === user.username);
-  
+
   if (existingIndex === -1) {
     chats.push(user);
     localStorage.setItem('selectedChats', JSON.stringify(chats));
@@ -230,18 +230,18 @@ function createChatLink(user) {
 
   if (userImage) {
 
-  let profilePicture = user.profilePicture;
-  
-   profilePicture = profilePicture.replace(/['"]/g, '').trim();
-  
-  if (profilePicture && !profilePicture.startsWith('http')) {
-    profilePicture = `http://localhost:3030/uploads/${profilePicture}`;
-  }
+    let profilePicture = user.profilePicture;
 
-  userImage.src = profilePicture;
-  userImage.onerror = () => {
+    profilePicture = profilePicture.replace(/['"]/g, '').trim();
+
+    if (profilePicture && !profilePicture.startsWith('http')) {
+      profilePicture = `http://localhost:3030/uploads/${profilePicture}`;
+    }
+
+    userImage.src = profilePicture;
+    userImage.onerror = () => {
       userImage.src = '../chat-images/1.jpeg';
-   };
+    };
   }
 
   userImage.alt = `${user.username}'s profile picture`;
@@ -281,7 +281,7 @@ export async function addSenderToSearchResult(senderUserName) {
   try {
     const users = await searchUsersByName(senderUserName);
     const sender = users.find((user) => user.username === senderUserName);
-    
+
     if (!sender) {
       console.log("Sender not found in search result");
       return;
@@ -309,12 +309,12 @@ export async function logoutUser() {
 
         await logout();
         localStorage.clear();
-        window.location.href = "/pages/login.html";
-        
+        window.location.href = "login.html";
+
       } catch (error) {
         console.error("Logout failed:", error);
         alert("Logout failed. Please try again.");
-        
+
         logoutBtn.innerHTML = '<i class="fa fa-sign-out"></i> Logout';
         logoutBtn.disabled = false;
       }

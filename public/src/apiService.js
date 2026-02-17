@@ -108,3 +108,25 @@ export async function fetchPreviousConversations(sender, receiver) {
   }
 
 }
+
+export async function updateProfilePicture(formData) {
+  try {
+    const response = await fetch("http://localhost:3030/api/v1/upload-profile-picture", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `Upload failed with status ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error updating profile picture:", error);
+    throw error;
+  }
+}

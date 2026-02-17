@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       saveUserDetails(response);
-      window.location.href = "/pages/chat.html";
+      window.location.href = "chat.html";
     } catch (error) {
       console.error("Login error:", error);
       displayErrorMessages(error.message || "Login failed. Please try again.");
@@ -56,9 +56,9 @@ document.addEventListener("DOMContentLoaded", function () {
 function saveUserDetails(response) {
 
   let profilePicture = response.profilePicture || '';
-  
+
   profilePicture = profilePicture.replace(/['"]/g, '').trim();
-  
+
   if (profilePicture && !profilePicture.startsWith('http')) {
     profilePicture = `http://localhost:3030/uploads/${profilePicture}`;
   }
